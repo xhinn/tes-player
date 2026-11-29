@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tes Softsub — Ranma ½ S3 E9 (klip 60 dtk)</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; height: 100%; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  video { width: 100%; max-height: 90vh; background: #000; display: block; }
+  p { color: #aaa; font: 14px system-ui, sans-serif; margin: 8px 12px; text-align: center; }
+</style>
+</head>
+<body>
+<video id="v" controls playsinline preload="auto"></video>
+<p>Tes pabrik VM — klip 60 detik, sub Indonesia TERPISAH (softsub, bukan dibakar).<br>Ketuk tombol CC di pemutar untuk menghidupkan/mematikan subtitle.</p>
+<script>
+var v = document.getElementById('v');
+if (window.Hls && Hls.isSupported()) {
+  var hls = new Hls();
+  hls.loadSource('master.m3u8');
+  hls.attachMedia(v);
+} else if (v.canPlayType('application/vnd.apple.mpegurl')) {
+  v.src = 'master.m3u8';
+}
+</script>
+</body>
+</html>
