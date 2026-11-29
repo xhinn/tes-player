@@ -17,7 +17,9 @@
   .tautan .host { color: #7ddba0; font-weight: 700; }
   .tautan .berkas { color: #9db8a4; font-size: 13px; word-break: break-all; }
   .tautan .ukuran { color: #6f8a76; font-size: 12px; }
-  video { width: 100%; max-width: 960px; border-radius: 10px; background: #000; display: block; }
+  video { width: 100%; border-radius: 10px; background: #000; display: block; }
+  .bungkus { position: relative; max-width: 960px; }
+  .tutup { position: absolute; top: 1.2%; right: 0.8%; width: 12.5%; height: 5.8%; background: rgba(0,0,0,0.12); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 4px; pointer-events: none; z-index: 2; }
   #diag { color: #7ddba0; font-family: monospace; font-size: 13px; margin-top: 8px; word-break: break-all; }
   .note { color: #9db8a4; font-size: 13px; line-height: 1.5; max-width: 960px; }
 </style>
@@ -27,9 +29,12 @@
 <p class="sub">Ranma ½ (2024) Season 3 Episode 9 — sumber: Kuronime (10 tautan, diperiksa 29 Nov 2026 07:57 WIB)</p>
 
 <h2>Pemutar tes — episode penuh (23:44, 1080p)</h2>
+<div class="bungkus">
 <video id="v" controls playsinline></video>
+<div class="tutup"></div>
+</div>
 <div id="diag">memuat…</div>
-<p class="note">Episode penuh hasil alat putar: diunduh dari Pixeldrain, dipotong jadi HLS 1080p, di-host di Pages ini. Versi ini masih ada watermark Kuronime-nya — versi bersih sedang dimasak dan akan menggantikan berkas ini. Subtitle Indo tetap ada (hards sub). Tautan Pixeldrain di bawah tidak bisa diputar langsung di jaringan rumah (diblokir ISP) — itu yang dibuktikan tes kemarin.</p>
+<p class="note">Episode penuh hasil alat putar: diunduh dari Pixeldrain, dipotong jadi HLS 1080p, di-host di Pages ini. Watermark di pojok kanan atas DITUTUP pemutar dengan blur (sementara) — versi yang benar-benar bersih masih dimasak dan akan menggantikan berkas ini. Subtitle Indo tetap ada (hards sub). Tautan Pixeldrain di bawah tidak bisa diputar langsung di jaringan rumah (diblokir ISP) — itu yang dibuktikan tes kemarin.</p>
 
 <h2>Hasil scraper</h2>
 
