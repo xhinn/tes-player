@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tes Scraper Episode — Ranma S3 E9</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
 <style>
   body { margin: 0; padding: 16px; background: #0a140f; color: #e8f0ea; font-family: system-ui, sans-serif; }
   h1 { font-size: 20px; margin: 4px 0; }
@@ -25,10 +26,10 @@
 <h1>Tes Scraper Episode</h1>
 <p class="sub">Ranma ½ (2024) Season 3 Episode 9 — sumber: Kuronime (10 tautan, diperiksa 29 Nov 2026 07:57 WIB)</p>
 
-<h2>Pemutar tes</h2>
-<video id="v" controls preload="metadata" playsinline src="ranma-klip-sub-bersih.mp4"></video>
+<h2>Pemutar tes — episode penuh (23:44, 1080p)</h2>
+<video id="v" controls playsinline></video>
 <div id="diag">memuat…</div>
-<p class="note">Klip tes: 10 detik dari menit 2:45 episode yang sama, watermark Kuronime sudah dibersihkan, subtitle Indo tetap ada ("Menggemaskan sekali anak anjingnya. Aku ingin memeluknya."). Klip ini di-host di Pages ini, jadi pasti bisa diputar. Tautan Pixeldrain di bawah tidak bisa diputar langsung di jaringan rumah (diblokir ISP) — itu yang dibuktikan tes kemarin.</p>
+<p class="note">Episode penuh hasil alat putar: diunduh dari Pixeldrain, dipotong jadi HLS 1080p, di-host di Pages ini. Versi ini masih ada watermark Kuronime-nya — versi bersih sedang dimasak dan akan menggantikan berkas ini. Subtitle Indo tetap ada (hards sub). Tautan Pixeldrain di bawah tidak bisa diputar langsung di jaringan rumah (diblokir ISP) — itu yang dibuktikan tes kemarin.</p>
 
 <h2>Hasil scraper</h2>
 
@@ -59,14 +60,28 @@
 
 <script>
 var v = document.getElementById('v'), d = document.getElementById('diag');
-function upd(msg) {
-  var src = (v.currentSrc || v.src || '-').split('/').pop();
-  var dur = isNaN(v.duration) ? '-' : v.duration.toFixed(1) + ' dtk';
-  d.textContent = 'src: ' + src + ' | durasi: ' + dur + ' | siap: ' + v.readyState + (msg ? ' | ' + msg : ' | tidak ada galat');
+function tulis(t) { d.textContent = t; }
+if (window.Hls && Hls.isSupported()) {
+  var hls = new Hls();
+  hls.loadSource('ranma-s3e9-hls/master.m3u8');
+  hls.attachMedia(v);
+  hls.on(Hls.Events.MANIFEST_PARSED, function () {
+    tulis('HLS siap | durasi: ' + (isNaN(v.duration) ? '-' : (v.duration / 60).toFixed(1) + ' menit') + ' | tidak ada galat');
+  });
+  hls.on(Hls.Events.ERROR, function (e, data) {
+    if (data.fatal) tulis('GALAT HLS: ' + data.type + ' / ' + data.details);
+  });
+} else if (v.canPlayType('application/vnd.apple.mpegurl')) {
+  v.src = 'ranma-s3e9-hls/master.m3u8';
+  v.addEventListener('loadedmetadata', function () {
+    tulis('HLS native | durasi: ' + (v.duration / 60).toFixed(1) + ' menit');
+  });
+  v.addEventListener('error', function () {
+    tulis('GALAT video: ' + (v.error ? v.error.code : '?'));
+  });
+} else {
+  tulis('Browser ini tidak bisa memutar HLS.');
 }
-v.addEventListener('loadedmetadata', function () { upd(); });
-v.addEventListener('error', function () { upd('GALAT ' + (v.error ? v.error.code : '?')); });
-upd();
 </script>
 </body>
 </html>
