@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemutar HLS</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+<style>body{margin:0;background:#0a140f;color:#e8f0ea;font-family:system-ui,sans-serif;padding:16px}
+video{width:100%;max-width:960px;border-radius:10px;background:#000}
+#diag{color:#7ddba0;font-family:monospace;font-size:13px;margin-top:8px}</style>
+</head><body>
+<video id="v" controls playsinline></video>
+<div id="diag">memuat…</div>
+<script>
+var v = document.getElementById('v'), d = document.getElementById('diag');
+function tulis(t){ d.textContent = t; }
+if (Hls.isSupported()) {
+  var hls = new Hls();
+  hls.loadSource('master.m3u8');
+  hls.attachMedia(v);
+  hls.on(Hls.Events.MANIFEST_PARSED, function(){ tulis('HLS siap | durasi: ' + (isNaN(v.duration)?'-':v.duration.toFixed(1)+' dtk')); });
+  hls.on(Hls.Events.ERROR, function(e, data){ if (data.fatal) tulis('GALAT HLS: ' + data.type + ' / ' + data.details); });
+} else if (v.canPlayType('application/vnd.apple.mpegurl')) {
+  v.src = 'master.m3u8';
+  v.addEventListener('loadedmetadata', function(){ tulis('HLS native | durasi: ' + v.duration.toFixed(1) + ' dtk'); });
+} else { tulis('Browser ini tidak bisa memutar HLS.'); }
+</script></body></html>
