@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tes Sub Indo — Ranma ½ S3 E9 (MP4, 60 dtk)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; min-height: 100%; }
+  body { display: flex; flex-direction: column; align-items: center; font-family: system-ui, sans-serif; }
+  .wrap { position: relative; width: 100%; max-width: 960px; }
+  video { width: 100%; display: block; background: #000; }
+  #sub { position: absolute; left: 0; right: 0; bottom: 12%; text-align: center; pointer-events: none;
+         padding: 0 12px; }
+  #sub span { display: inline-block; background: rgba(0,0,0,.75); color: #fff; font-size: 20px;
+              line-height: 1.4; padding: 2px 10px; border-radius: 4px; }
+  #sub span.it { font-style: italic; }
+  p { color: #aaa; font-size: 14px; margin: 10px 12px; text-align: center; }
+  button { margin: 4px; padding: 10px 18px; font-size: 16px; border-radius: 8px; border: 1px solid #555;
+           background: #222; color: #fff; }
+  a { color: #7fd4a8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <video id="v" controls playsinline preload="metadata" src="https://muse.ai/files/1431442626719504/1155703940438522/4s0y0zyyvxvsr9zfd6yb3xij/probe60.mp4"></video>
+  <div id="sub"><span id="subtext" style="display:none"></span></div>
+</div>
+<p>
+  <button id="tombolSub">Sub: Nyala</button>
+  <button id="tombolPutar">Putar</button>
+</p>
+<p>Tes pabrik VM — klip 60 detik, MP4 langsung (tanpa HLS).<br>
+Sub Indonesia tampil di bawah video, sub pertama muncul detik 13.<br>
+Link video ini berlaku sampai 4 Des 00:10 WITA.<br>
+<a href="https://muse.ai/files/1431442626719504/1155703940438522/4s0y0zyyvxvsr9zfd6yb3xij/probe60.mp4">Unduh MP4</a> ·
+<a href="https://muse.ai/files/1431442626719504/1165949595849368/mbbju1x04ycwc20ywxbj45tg/ranma-60s-id.vtt">Unduh sub .vtt</a></p>
+<script>
+var CUES = [
+  {s:13.096, e:16.182, t:"Dia adalah Ranma dari Aliran Silat Segala Jurus Saotome.", it:true},
+  {s:16.850, e:19.102, t:"Dia adalah Akane dari Perguruan Tendo.", it:true},
+  {s:21.646, e:24.857, t:"Kini mereka bertunangan atas keputusan orang tua mereka.", it:true},
+  {s:24.858, e:26.609, t:"Jangan jodohkan aku.", it:true},
+  {s:27.360, e:28.695, t:"Ini menyebalkan.", it:true},
+  {s:31.614, e:32.698, t:"PERMAINAN CAPIT", it:false},
+  {s:32.699, e:35.326, t:"Dan Ranma punya sebuah masalah.", it:true},
+  {s:36.619, e:39.789, t:"Dia berubah menjadi perempuan saat terkena air.", it:true},
+  {s:44.002, e:47.964, t:"RANMA1/2", it:false}
+];
+var v = document.getElementById('v');
+var el = document.getElementById('subtext');
+var nyala = true;
+function tampilkan() {
+  if (!nyala) { el.style.display = 'none'; return; }
+  var t = v.currentTime, aktif = null;
+  for (var i = 0; i < CUES.length; i++) {
+    if (t >= CUES[i].s && t <= CUES[i].e) { aktif = CUES[i]; break; }
+  }
+  if (aktif) { el.textContent = aktif.t; el.className = aktif.it ? 'it' : ''; el.style.display = 'inline-block'; }
+  else { el.style.display = 'none'; }
+}
+v.addEventListener('timeupdate', tampilkan);
+v.addEventListener('seeked', tampilkan);
+document.getElementById('tombolSub').addEventListener('click', function() {
+  nyala = !nyala;
+  this.textContent = nyala ? 'Sub: Nyala' : 'Sub: Mati';
+  tampilkan();
+});
+document.getElementById('tombolPutar').addEventListener('click', function() {
+  if (v.paused) { v.play(); this.textContent = 'Jeda'; }
+  else { v.pause(); this.textContent = 'Putar'; }
+});
+v.addEventListener('play', function(){ document.getElementById('tombolPutar').textContent = 'Jeda'; });
+v.addEventListener('pause', function(){ document.getElementById('tombolPutar').textContent = 'Putar'; });
+</script>
+</body>
+</html>
